@@ -217,7 +217,7 @@ python-magic==0.4.27
     # via terravisu (pyproject.toml)
 python-slugify==8.0.4
     # via django-admin-interface
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via drf-spectacular
 redis==8.1.0
     # via terravisu (pyproject.toml)
