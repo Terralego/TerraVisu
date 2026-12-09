@@ -8,6 +8,14 @@ Changelog
 **Improvements:**
 
 - (Config) Change Text field in sheet block to rich text field with TinyMCE
+- (Front) Main map now runs on MapLibre 5 instead of Mapbox GL
+- (Front) Layers state (active layers, opacity, filters, widgets, table, details, story step,
+  highlights, base layer) now lives in a single store driving the map, the layers tree and the URL;
+  map layers, clusters, pie charts and highlights are rendered declaratively from it
+- (Front) New shorter and readable share URLs: ``#map=…&basemap=…&layers=<layer>:o50:t:w0:f(prop=a|b):d(<id>)&story=<step>``
+  carrying each active layer with its opacity, table, widgets, filters and opened feature details;
+  old URLs referencing layer ids are still understood
+- (Front) Map glyphs are served from the smp-noto-glyphs package
 
 
 2026.11.00      (2026-11-19)
