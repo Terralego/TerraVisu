@@ -169,13 +169,18 @@ Pour activer/désactiver une couche cliquez sur le curseur à gauche du nom.
 
 La légende
 ^^^^^^^^^^
+Lorsque les couches activées disposent de légendes, celles-ci s'affichent dans la partie inférieure droite de la carte. Elles permettent de comprendre la représentation cartographique des données (couleurs, symboles, classes de valeurs, etc.).
 
-Quand les couches affichées ont des légendes, celles-ci s'affichent sur la partie droite de l'écran.
+Il est possible de masquer temporairement les légendes afin
+de libérer de l'espace sur la carte.
 
-**Exemple de légende disponible**
+Pour cela, cliquez sur le bouton :guilabel:`Masquer la légende` situé dans la barre des outils de navigation, en bas à droite de la carte. Cliquez de nouveau sur ce bouton pour les réafficher.
 
-.. image :: ../_static/images/visu/visu_legende.png
+.. image:: ../_static/images/visu/visu_legende.png
   :width: 200
+  :alt: Légende disponible
+
+Le masquage des légendes n'a aucune incidence sur l'affichage des couches cartographiques.
 
 La configuration de la légende s’effectue depuis `l'outil administration <https://terravisu.readthedocs.io/en/latest/user_manual/admin_user_guide.html#onglet-legendes>`__
 
@@ -401,29 +406,31 @@ Le retour à l'emprise d'origine
 
 Pour revenir à l'emprise initiale du projet, cliquez sur l'icône en forme de maison.
 
-La gestion du zoom
-~~~~~~~~~~~~~~~~~~~~~~
+.. image:: ../_static/images/visu/visu_retouremprise.png
 
-Pour zoomer sur la carte utilisez la molette de la souris vers l'avant ou cliquez sur l'icône :guilabel:`+`.
+Sélection d'emprise cartographique
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Pour dézoomer sur la carte utilisez la molette de la souris vers l'arrière ou cliquez sur l'icône :guilabel:`-`.
+Lorsque plusieurs emprises cartographiques sont configurées dans une vue, un sélecteur de territoires permet de naviguer rapidement entre les différentes zones géographiques.
 
-La réorientation de la carte
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cliquez sur le territoire souhaité pour recentrer automatiquement la carte sur l'emprise correspondante.
 
-Par défaut la carte est orientée au nord. Pour changer l'orientation, cliquez sur l'icône en forme de boussole.
-
-Pour avoir une meilleure expérience utilisateur sur les couches en 3D, effectuez la combinaison :guilabel:`CTRL` + :guilabel:`clic gauche` souris sur la carte pour incliner le plan.
+.. image:: ../_static/images/visu/visu_emprise.png
 
 La gestion des fonds de carte
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Plusieurs fonds de cartes sont disponibles par défaut et vos propres fonds de carte peuvent être ajoutés depuis l'`outil d'administration <https://terravisu.readthedocs.io/en/latest/user_manual/admin_user_guide.html#liste-des-fonds-de-carte>`__ 
 
+.. image:: ../_static/images/visu/visu_fonddecarte.png
+
 L'impression de la carte au format PDF
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Le composeur d’impression de TerraVisu permet de générer un export PDF de la carte affichée à l’écran. 
+
+.. image:: ../_static/images/visu/visu_impression.png
+
 
 L’outil offre plusieurs options de personnalisation du template d'impression défini afin d’adapter la mise en page aux besoins de l’utilisateur :
 
@@ -435,7 +442,7 @@ L’outil offre plusieurs options de personnalisation du template d'impression d
 
 **Exemple du composeur d'impression**
 
-.. image :: ../_static/images/visu/visu_impression.png
+.. image :: ../_static/images/visu/visu_impression_composeur.png
 
 Le partage de la carte
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -445,21 +452,54 @@ Le bouton de partage de carte permet :
 * de partager un hyperlien avec plusieurs options 
 * de générer le code d’une ``iframe``
 
+.. image :: ../_static/images/visu/visu_partage.png
+
 Lien direct
 ^^^^^^^^^^^^^
 
-Le partage de lien direct permet de générer un hyperlien avec plusieurs options de partage :
+Le partage de lien direct permet de générer un hyperlien afin de partager une carte et son contexte de consultation.
 
-* conserver la position sur la carte 
-* conserver les couches activées 
-* afficher l’arbre des couches, sinon il sera rétracté 
-* conserver le fond de carte utilisé au moment du partage
+Plusieurs options de partage sont disponibles :
 
-Une fois les options choisies, l’utilisateur peut cliquer sur :guilabel:`Copier` afin de sauvegarder le lien généré dans le presse-papier.
+* Conserver la position et le niveau de zoom sur la carte.
+* Conserver les couches activées.
+* Afficher l'arbre des couches, sinon il sera rétracté.
+* Conserver le fond de carte utilisé au moment du partage.
+
+Lorsque les couches activées sont conservées, le lien permet
+également de restituer leur contexte de consultation :
+
+* L'opacité des couches.
+* Les filtres appliqués.
+* L'affichage de la table attributaire.
+* L'affichage des widgets de synthèse dynamique.
+* Les mini-fiches ouvertes.
+
+Dans le cas d'une vue de type storytelling, l'étape de
+consultation est également conservée dans le lien.
+
+Une fois les options choisies, cliquez sur :guilabel:`Copier`
+afin de copier le lien généré dans le presse-papier.
+
+Les liens de partage utilisent un format d'URL compact et
+lisible, intégrant les différents paramètres de consultation.
+Les liens générés avec les anciennes versions de TerraVisu
+restent compatibles.
 
 **Exemple de partage d'hyperlien**
 
-.. image :: ../_static/images/visu/visu_partage.png
+.. image:: ../_static/images/visu/visu_partage_contexte.png
+
+L'exemple ci-dessous illustre le partage d'une carte avec
+une couche activée, une opacité personnalisée, un filtre
+sur le département des Alpes-Maritimes, une table attributaire, un widget de synthèse dynamique et une mini-fiche ouverte.
+
+.. image:: ../_static/images/visu/visu_partage_carte.png
+
+.. tip::
+
+   Cette fonctionnalité permet de partager une analyse
+   cartographique avec un autre utilisateur, sans que celui-ci ait à reconfigurer les couches, les filtres et les outils de consultation.
 
 Iframe
 ^^^^^^^
@@ -474,6 +514,36 @@ Le bouton :guilabel:`Prévisualiser` permet d’obtenir un aperçu du rendu de l
 
 .. image :: ../_static/images/visu/visu_encapsulation.png
 
+La gestion du zoom
+~~~~~~~~~~~~~~~~~~
+
+Les boutons de contrôle du zoom sont situés en bas à droite
+de la carte.
+
+Pour zoomer sur la carte, utilisez la molette de la souris
+vers l'avant ou cliquez sur le bouton :guilabel:`+`.
+
+Pour dézoomer, utilisez la molette de la souris vers l'arrière
+ou cliquez sur le bouton :guilabel:`-`.
+
+.. image:: ../_static/images/visu/visu_zoom.png
+
+Vue Globe
+~~~~~~~~~
+
+La vue Globe permet de représenter la carte sous la forme
+d'un globe terrestre plutôt que d'une carte plane.
+
+Pour activer cette représentation, cliquez sur l'icône en forme de globe située en bas à droite de la carte, sous les boutons de contrôle du zoom.
+
+.. image:: ../_static/images/visu/visu_globe.png
+
+Cette fonctionnalité permet notamment de faciliter l'exploration des données à l'échelle mondiale et la navigation entre des territoires géographiquement éloignés.
+
+.. image:: ../_static/images/visu/visu_globe2.png
+
+Cliquez de nouveau sur ce bouton pour revenir à une
+représentation plane de la carte.
 
 Les outils de navigation optionnels
 -----------------------------------
@@ -483,12 +553,11 @@ Déclarations
 
 L'outil de **déclarations** permet aux utilisateurs de faire des remontées d'informations sur la carte.
 
+.. image:: ../_static/images/visu/visu_declaration.png
+
 .. note::
 
   La définition des champs du formulaire de déclarations est paramétrable depuis le `module de configuration <https://terravisu.readthedocs.io/en/latest/user_manual/module_configuration.html#configurations-des-declarations>`__.
-
-   .. image:: ../_static/images/visu/visu_outilnavigation_declaration.png
-      :width: 50
 
    .. image:: ../_static/images/visu/visu_outilnavigation_declaration2.png
       :width: 300

@@ -44,14 +44,36 @@ Une fois en possession des identifiants, vous pouvez les renseigner dans la page
 Page d'accès 
 ------------
 
-Une fois connecté, vous arrivez sur l’écran d’accueil de l’outil d’administration.
-L’outil est composé de trois modules :
+Une fois connecté, vous arrivez sur le tableau de bord de l'outil d'administration de TerraVisu.
 
-* :guilabel:`Utilisateurs`, permet de gérer les utilisateurs de l’application
-* :guilabel:`Visualiseur`, permet de créer les cartes
-* :guilabel:`Fonds de carte`, permet de configurer les fonds de carte
+Cette page d'accueil offre une vue d'ensemble des éléments configurés dans l'application et permet d'accéder rapidement aux différentes fonctionnalités d'administration.
 
-.. image :: ../_static/images/admin/admin_accueil.png
+.. image:: ../_static/images/admin/admin_accueil.png
+
+Menu de navigation
+~~~~~~~~~~~~~~~~~~
+
+Le menu de navigation, situé à gauche de l'écran, est organisé en trois grandes catégories :
+
+* :guilabel:`Visualiseur` : permet de gérer les sources de données, les couches cartographiques et les vues du visualiseur.
+* :guilabel:`Bibliothèques` : permet de gérer les ressources utilisées pour la configuration des cartes, notamment les icônes et les fonds de carte.
+* :guilabel:`Utilisateurs` : permet de gérer les utilisateurs de l'application et les groupes d'utilisateurs.
+
+Tableau de bord
+~~~~~~~~~~~~~~~
+
+Le tableau de bord centralise plusieurs informations permettant de suivre la configuration de l'application et l'état des données.
+
+Il présente notamment :
+
+* Des **indicateurs de synthèse** sur le nombre de sources de données, de couches, de vues, d'icônes, de fonds de carte, d'utilisateurs et de groupes d'utilisateurs.
+* Des **raccourcis de création** permettant d'ajouter directement de nouveaux éléments à l'aide du bouton :guilabel:`+`.
+* Un aperçu des **dernières couches modifiées**, permettant de retrouver rapidement les éléments sur lesquels vous avez travaillé.
+* Un aperçu des **dernières sources de données modifiées**, accompagné de leur date de modification.
+* Une **synthèse des statuts d'importation des sources de données**, permettant de visualiser leur répartition par statut : succès, erreur, alerte ou en attente.
+
+Le tableau de bord constitue ainsi un point d'entrée pour
+l'administration, la configuration et le suivi de votre application TerraVisu.
 
 Module de gestion des utilisateurs
 ==================================
@@ -179,11 +201,10 @@ Pour ajouter une nouvelle source, cliquez sur le bouton :guilabel:`CRÉER`.
 
 Les types de sources de données supportés actuellement par l’application sont :
 
-* les fichiers **GeoJSON** 
-* les fichiers **Shapefile** 
+* les fichiers **géographiques** (GeoPackage, GeoJSON, Shapefile)
 * les requêtes **PostGIS** 
 * les fichiers **CSV** contenant des coordonnées géographiques 
-* les flux **WMS/WMTS**
+* les flux **WMTS et XYZ**
 
 .. note::
     Une fois la source de données enregistrée, il n’est pas possible de modifier son type.
@@ -205,19 +226,20 @@ Lors de la déclaration de la source, il est possible d’ajouter un ou plusieur
     * Toutes les données intégrées à l’application doivent a minima posséder un champ d’identifiant unique et une géométrie.
 
 
-Import de fichiers
+Import de fichiers 
 ~~~~~~~~~~~~~~~~~~~
 
-Une source de données peut être créée par l’import d’un fichier **GeoJSON**, **Shapefile** ou **CSV** en déposant le fichier dans l'interface. 
+Une source de données peut être créée par l’import d’un fichier **géo** (GeoPackage, GeoJSON, Shapefile) ou **CSV** en déposant le fichier dans l'interface. 
 
-GeoJSON ou Shapefile
-^^^^^^^^^^^^^^^^^^^^^
+Fichier géo
+^^^^^^^^^^^^
 
-Les informations à renseigner à minima, lors de la création d’une nouvelle source **GeoJSON** ou **Shapefile** sont le ``nom``, le ``type de données``, le ``type de la géométrie`` et l’``identifiant unique``.
+Les informations à renseigner à minima, lors de la création d’une nouvelle source géo sont le ``nom``, le ``type de données``, le ``type de la géométrie`` et l’``identifiant unique``.
 
 .. image :: ../_static/images/admin/admin_source_creation_geojson.png
 
 .. note::
+   - La taille maximale autorisée pour un fichier géographique est de 100 Mo.
    - Les fichiers GeoJSON doivent avoir le SRID 4326
    - Les fichiers **Shapefile** doivent être fournis sous la forme d’une archive zippée contenant l’ensemble des fichiers (``.shp``, ``.prj``, ``.shx``, ``.dbf``, etc).
 
@@ -233,6 +255,17 @@ Les informations à renseigner à minima lors de la création d’une nouvelle s
 L’ option :guilabel:`Entête à la première ligne` activée permet de conserver les entêtes de colonnes qui se trouvent à la première ligne du fichier **CSV**. 
 
 Si l’option :guilabel:`Ignorer les colonnes à null` est activée, toutes les colonnes vides ne seront pas conservées.
+
+Télécharger le fichier source
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Pour les sources de données créées à partir d'un fichier (GeoJSON, Shapefile, GeoPackage ou CSV), il est possible de télécharger le fichier actuellement associé à la source.
+
+Depuis l'onglet :guilabel:`DÉFINITION` de la source de données, cliquez sur l'icône de téléchargement située à droite du nom du fichier actuel.
+
+Cette fonctionnalité permet notamment de récupérer le fichier pour le consulter, le modifier ou le réutiliser en dehors de TerraVisu.
+
+.. image :: ../_static/images/admin/admin_source_telechargement.png
 
 Import via une requête PostGIS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -266,16 +299,54 @@ Les informations à renseigner à minima lors de la création d’une nouvelle s
          * `ST_Buffer(geom, 0)`
          * `ST_SimplifyPreserveTopology(geom, tolerance)`
 
-Import via un flux WMS/WMTS
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _sources-wmts-xyz:
 
-Les flux **WMS/WMTS** sont des protocoles de communication qui permettent d’obtenir des cartes de données géoréférencées à partir de différents serveurs de données (IGN, BRGM, etc.). 
+Import via un flux WMTS ou XYZ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Les informations à renseigner à minima lors de la création d’une nouvelle source **WMS/WMTS**  sont le ``nom`` et l’``adresse``.
+Une source de données peut être créée à partir d'un flux cartographique raster diffusé sous forme de tuiles.
 
-Il est possible de renseigner les niveaux de zoom min et max auxquels les images du flux seront affichées dans le visualiseur cartographique.
+TerraVisu prend en charge deux types de flux :
 
-.. image :: ../_static/images/admin/admin_source_creation_wms.png
+* **WMTS (Web Map Tile Service)** : service standardisé de diffusion de tuiles cartographiques.
+* **XYZ** : service de diffusion de tuiles identifiées par leur niveau de zoom et leurs coordonnées.
+
+L'URL renseignée doit permettre d'accéder directement aux
+tuiles et comporter les variables suivantes :
+
+* ``{z}`` : niveau de zoom ;
+* ``{x}`` : colonne de la tuile ;
+* ``{y}`` : ligne de la tuile.
+
+Exemple d'URL XYZ :
+
+.. code-block:: text
+
+   https://tile.openstreetmap.org/{z}/{x}/{y}.png
+
+Exemple d'URL WMTS :
+
+.. code-block:: text
+
+   https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}
+
+Pour les services WMTS, l'URL doit correspondre à une requête
+de type ``GetTile`` et non à une requête ``GetCapabilities``.
+
+Contrairement aux sources de données créées à partir de fichiers
+ou de requêtes PostGIS, ces flux cartographiques ne nécessitent
+pas d'actualisation de la source dans TerraVisu.
+
+.. warning::
+
+   Les flux WMS (Web Map Service) ne sont pas pris en charge
+   par TerraVisu.
+
+   Si une donnée est uniquement diffusée via un service WMS,
+   il est nécessaire de disposer d'un service de diffusion
+   équivalent en WMTS ou XYZ pour pouvoir l'intégrer.
+
+.. image :: ../_static/images/admin/admin_source_creation_wmts.png
 
 Enregistrer une source de données
 ---------------------------------
@@ -301,7 +372,7 @@ Il existe cinq types de statuts relatifs à l'actualisation des sources :
 * ``En cours`` : la source de données est en cours d'actualisation. 
 * ``En attente`` : les sources mises en attente et traitées dans l'ordre de demande d'actualisation. 
 * ``Terminé`` : la source de données a bien été créé et vient d’être actualisée. 
-* ``Inutile`` : ce statut ne concerne que les sources **WMS/WMTS** car celles ci n'ont pas besoin d'être raffraichies.
+* ``Inutile`` : ce statut ne concerne que les sources **WMTS** car celles ci n'ont pas besoin d'être raffraichies.
 
 .. image :: ../_static/images/admin/admin_source_listesource_status.png
 
@@ -334,6 +405,12 @@ Au survol sur la vignette du statut d'une source, une infobulle apparait avec le
     :width: 49 %
 
 Il suffit de cliquer sur la vignette du statut pour être redirigé vers l'onglet :guilabel:`RAPPORT D’IMPORTATION`.
+
+Lors de l'actualisation d'une source de données, il est également possible de suivre la progression de l'importation.
+
+Une barre de progression indique le nombre d'entités indexées par rapport au nombre total d'entités à indexer, ainsi que le pourcentage d'avancement de l'importation.
+
+.. image:: ../_static/images/admin/admin_source_import_progression.png
 
 Il existe trois types de statuts relatifs au rapport d'importation des sources :
 
@@ -398,7 +475,7 @@ Dupliquer une source de données
 
 Cela peut être particulièrement intéressant pour les sources **PostGIS** qui possèdent les mêmes paramètres de connexion à la base de données. 
 
-Si la duplication est réalisée sur une source **Shapefile**/**GeoJSON**/**CSV**, il est nécessaire de réimporter le fichier de données.
+Si la duplication est réalisée sur une source **GeoPackage**/**GeoJSON**/**Shapefile**/**CSV**, il est nécessaire de réimporter le fichier de données.
 
 Pour dupliquer une source de données cliquez sur le bouton :guilabel:`+` depuis la liste des sources.
 
@@ -616,7 +693,7 @@ Cette fonctionnalité permet de combiner la catégorisation des données avec le
 .. figure:: ../_static/images/admin/admin_couche_style_icone4.png
    :alt: Catégorisation avec des icônes
 
-Style avec motif: 
+Style avec motif
 ^^^^^^^^^^^^^^^^^
 
 Il est possible d’utiliser des motifs au lieu des couleurs pour remplir un polygone.
@@ -1692,6 +1769,63 @@ S’il a définit au préalable des fonds de carte dans le module :guilabel:`Lis
 
 Une icône par défaut est appliquée à la vue si l’utilisateur ne lui en choisis pas. Sa couleur est blanche afin que l’icône se démarque bien sur le menu des vues dans le visualiseur cartographique. Le format supporté par l’outil est le png.  
 
+.. _definition-emprises-cartographiques:
+
+Définir les emprises cartographiques
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+L'emprise cartographique permet de définir la zone géographique affichée à l'ouverture d'une vue.
+
+Deux modes de configuration sont disponibles dans la rubrique :guilabel:`Définissez la zone à afficher` :
+
+* :guilabel:`Une seule zone` : permet de définir une emprise cartographique unique pour la vue.
+* :guilabel:`Plusieurs zones (sélecteur de territoires)` : permet de définir plusieurs emprises cartographiques au sein d'une même vue et de faciliter la navigation entre différents territoires.
+
+.. image :: ../_static/images/admin/admin_vue_emprisescartographiques1.png
+
+.. note::
+    - Les emprises cartographiques prédéfinies sont organisées en catégories (exemple Métropole et DROM-COM) et peuvent être utilisées dans différentes vues de l'application.
+    - La création et la gestion de nouvelles emprises prédéfinies ainsi que de leurs catégories s'effectuent depuis le module de configuration de TerraVisu.
+
+Configuration de plusieurs zones
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Lorsque plusieurs zones sont configurées, la première correspond à la **zone principale**, affichée par défaut à l'ouverture de la vue.
+Les autres zones constituent des emprises supplémentaires accessibles depuis le visualiseur.
+
+Chaque zone est caractérisée par :
+
+* Un **nom** (obligatoire), permettant d'identifier le territoire.
+* Une **emprise géographique**, définie par un rectangle englobant (bounding box).
+* Une **représentation graphique** (facultative), permettant d'identifier visuellement le territoire dans le sélecteur.
+
+Le bouton :guilabel:`Ajouter` permet d'ajouter de nouvelles zones.
+Il est également possible de modifier leur ordre d'affichage ou de les supprimer.
+
+.. image:: ../_static/images/admin/admin_vue_emprisescartographiques2.png
+
+Utilisation dans le visualiseur
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Lorsqu'une vue comporte plusieurs zones, un sélecteur de territoires
+est accessible depuis le bouton de recentrage de la carte
+(icône maison).
+
+L'utilisateur peut sélectionner un territoire afin de recentrer
+automatiquement la carte sur l'emprise géographique correspondante,
+avec un niveau de zoom adapté.
+
+.. tip::
+
+   La configuration de plusieurs emprises est particulièrement
+   utile lorsque les données couvrent des territoires
+   géographiquement éloignés, comme la France métropolitaine
+   et les territoires ultramarins.
+
+   Elle permet de proposer une navigation directe entre ces
+   territoires sans avoir à afficher une emprise globale
+   trop étendue.
+
 Arbre des couches
 ~~~~~~~~~~~~~~~~~~
 
@@ -1821,13 +1955,55 @@ Trois types de fonds de cartes peuvent être définis :
 
 * Raster
 * Vectoriel
-* Mapbox
+* Mapbox ou Style
   
 Pour afficher l’ensemble des fonds de carte cliquez sur :guilabel:`Liste des fonds de carte`. 
 
 Vous arrivez sur une page présentant la liste de tous les fonds de carte existants.
 
 .. image :: ../_static/images/admin/admin_fondscarte.png
+
+Fonds de carte raster
+~~~~~~~~~~~~~~~~~~~~~~
+
+Les fonds de carte raster sont constitués de tuiles sous forme d'images (PNG, JPEG, etc.). Ils permettent notamment d'afficher des cartes topographiques, des orthophotographies ou des images satellitaires.
+
+Comme pour les sources de données raster, TerraVisu prend en charge les flux **WMTS** et **XYZ**. Les flux WMS ne sont pas compatibles.
+
+L'URL renseignée doit permettre d'accéder directement aux tuiles cartographiques. La grille de tuilage doit être compatible avec la projection Web Mercator (EPSG:3857).
+
+Pour connaître le formalisme attendu des URL et consulter des exemples de flux compatibles, reportez-vous à la section :ref:`sources-wmts-xyz`.
+
+Fonds de carte vectoriels
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les fonds de carte vectoriels sont constitués de tuiles contenant des données géographiques vectorielles, plutôt que des images.
+
+L'URL doit permettre d'accéder directement aux tuiles vectorielles et comporter les variables ``{z}``, ``{x}`` et ``{y}``.
+
+Exemple de structure d'URL :
+
+.. code-block:: text
+
+   https://example.org/tiles/{z}/{x}/{y}.pbf
+
+
+Fonds de carte Mapbox ou Style
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Il est également possible d'utiliser un fond de carte défini par un fichier de style JSON compatible avec MapLibre.
+
+Ce fichier décrit les sources de données, les couches
+cartographiques et leurs règles de représentation
+(couleurs, symboles, libellés, etc.).
+
+L'URL renseignée doit pointer vers le fichier de style JSON.
+
+Exemple de structure d'URL :
+
+.. code-block:: text
+
+   https://makinamaps.makina-corpus.net/styles/cassini/style.json
 
 Créer un nouveau fond de carte
 ------------------------------
