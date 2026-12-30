@@ -257,7 +257,7 @@ L’ option :guilabel:`Entête à la première ligne` activée permet de conserv
 Si l’option :guilabel:`Ignorer les colonnes à null` est activée, toutes les colonnes vides ne seront pas conservées.
 
 Télécharger le fichier source
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Pour les sources de données créées à partir d'un fichier (GeoJSON, Shapefile, GeoPackage ou CSV), il est possible de télécharger le fichier actuellement associé à la source.
 
@@ -1772,7 +1772,7 @@ Une icône par défaut est appliquée à la vue si l’utilisateur ne lui en cho
 .. _definition-emprises-cartographiques:
 
 Définir les emprises cartographiques
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 L'emprise cartographique permet de définir la zone géographique affichée à l'ouverture d'une vue.
 
@@ -1781,7 +1781,7 @@ Deux modes de configuration sont disponibles dans la rubrique :guilabel:`Défini
 * :guilabel:`Une seule zone` : permet de définir une emprise cartographique unique pour la vue.
 * :guilabel:`Plusieurs zones (sélecteur de territoires)` : permet de définir plusieurs emprises cartographiques au sein d'une même vue et de faciliter la navigation entre différents territoires.
 
-.. image :: ../_static/images/admin/admin_vue_emprisescartographiques.png
+.. image :: ../_static/images/admin/admin_vue_emprisescartographiques1.png
 
 .. note::
     - Les emprises cartographiques prédéfinies sont organisées en catégories (exemple Métropole et DROM-COM) et peuvent être utilisées dans différentes vues de l'application.
@@ -1802,7 +1802,7 @@ Chaque zone est caractérisée par :
 Le bouton :guilabel:`Ajouter` permet d'ajouter de nouvelles zones.
 Il est également possible de modifier leur ordre d'affichage ou de les supprimer.
 
-.. image:: ../_static/images/admin/admin_vue_emprises.png
+.. image:: ../_static/images/admin/admin_vue_emprisescartographiques2.png
 
 Utilisation dans le visualiseur
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1964,7 +1964,7 @@ Vous arrivez sur une page présentant la liste de tous les fonds de carte exista
 .. image :: ../_static/images/admin/admin_fondscarte.png
 
 Fonds de carte raster
-^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~
 
 Les fonds de carte raster sont constitués de tuiles sous forme d'images (PNG, JPEG, etc.). Ils permettent notamment d'afficher des cartes topographiques, des orthophotographies ou des images satellitaires.
 
@@ -1975,7 +1975,7 @@ L'URL renseignée doit permettre d'accéder directement aux tuiles cartographiqu
 Pour connaître le formalisme attendu des URL et consulter des exemples de flux compatibles, reportez-vous à la section :ref:`sources-wmts-xyz`.
 
 Fonds de carte vectoriels
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Les fonds de carte vectoriels sont constitués de tuiles contenant des données géographiques vectorielles, plutôt que des images.
 
@@ -1989,7 +1989,7 @@ Exemple de structure d'URL :
 
 
 Styles Mapbox ou Style
-^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Il est également possible d'utiliser un fond de carte défini par un fichier de style JSON compatible avec MapLibre.
 
