@@ -127,6 +127,19 @@ Options de personnalisation du thème de l'application.
 Viewlayer
 ---------------
 
+Catégories d'emprises
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les catégories d'emprises permettent de regrouper et d'organiser les emprises cartographiques prédéfinies à l'échelle de l'instance TerraVisu.
+
+Depuis la rubrique :guilabel:`ViewLayer`, cliquez sur :guilabel:`Catégories d'emprises` pour consulter, créer, modifier ou supprimer des catégories.
+
+Pour créer une catégorie, cliquez sur :guilabel:`Ajouter catégorie d'emprises`, renseignez son nom puis enregistrez.
+
+Par exemple, les catégories « Métropole » et « DROM-COM » permettent de distinguer les emprises de la France métropolitaine de celles des territoires ultramarins.
+
+.. image:: ../_static/images/django/config_categories_emprises.png
+
 Configurations des déclarations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -165,6 +178,37 @@ Lors d’un changement de statut, l’auteur de la déclaration reçoit un e-mai
    :align: center
 
    Détail d'une déclaration
+
+Emprises
+~~~~~~~~~~~~~
+
+Les emprises permettent de prédéfinir des zones géographiques qui pourront être utilisées lors de la configuration des vues dans l'outil d'administration de TerraVisu.
+
+Depuis la rubrique :guilabel:`ViewLayer`, cliquez sur :guilabel:`Emprises` pour consulter, créer, modifier ou supprimer les emprises disponibles dans l'instance.
+
+.. image:: ../_static/images/django/config_emprises.png
+
+Pour créer une nouvelle emprise, cliquez sur
+:guilabel:`Ajouter emprise` et renseignez les informations
+suivantes :
+
+* **Nom** : nom permettant d'identifier le territoire.
+* **Catégorie** : catégorie à laquelle rattacher l'emprise.
+* **Latitude min** : limite sud de l'emprise.
+* **Longitude min** : limite ouest de l'emprise.
+* **Latitude max** : limite nord de l'emprise.
+* **Longitude max** : limite est de l'emprise.
+* **Pictogramme** (facultatif) : représentation graphique
+  permettant d'identifier visuellement le territoire dans
+  le sélecteur de territoires.
+
+Les quatre coordonnées géographiques définissent le rectangle
+englobant (bounding box) de l'emprise.
+
+Les emprises ainsi créées sont disponibles lors de la configuration des vues dans l'outil d'administration. Une même emprise peut être utilisée dans plusieurs vues.
+
+Pour plus d'informations sur leur utilisation, reportez-vous
+à la section :ref:`definition-emprises-cartographiques`.
 
 Signalements
 ~~~~~~~~~~~~~~
@@ -340,6 +384,21 @@ Panoramax
    :align: center
 
    Rendu d'une section de type "Panoramax"
+
+Iframe
+""""""""""""
+
+.. figure:: ../_static/images/django/config_bloc_iframe.png
+   :alt: Édition d'une section de type "Iframe"
+   :align: center
+
+   Édition d'une section de type "Iframe"
+
+.. figure:: ../_static/images/django/config_bloc_iframe_visu.png
+   :alt: Rendu d'une section de type "Iframe"
+   :align: center
+
+   Rendu d'une section de type "Iframe"
 
 Booléens
 """"""""""
