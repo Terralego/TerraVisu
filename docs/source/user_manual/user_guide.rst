@@ -169,10 +169,6 @@ Pour activer/désactiver une couche cliquez sur le curseur à gauche du nom.
 
 La légende
 ^^^^^^^^^^
-
-La légende
-^^^^^^^^^^
-
 Lorsque les couches activées disposent de légendes, celles-ci s'affichent dans la partie inférieure droite de la carte. Elles permettent de comprendre la représentation cartographique des données (couleurs, symboles, classes de valeurs, etc.).
 
 Il est possible de masquer temporairement les légendes afin
@@ -180,14 +176,11 @@ de libérer de l'espace sur la carte.
 
 Pour cela, cliquez sur le bouton :guilabel:`Masquer la légende` situé dans la barre des outils de navigation, en bas à droite de la carte. Cliquez de nouveau sur ce bouton pour les réafficher.
 
-Le masquage des légendes n'a aucune incidence sur l'affichage des couches cartographiques.
-
-**Exemple de légende disponible**
-
 .. image:: ../_static/images/visu/visu_legende.png
-    :width: 49 %
-.. image:: ../_static/images/visu/visu_legendemasquee.png
-    :width: 49 %
+  :width: 200
+  :alt: Légende disponible
+
+Le masquage des légendes n'a aucune incidence sur l'affichage des couches cartographiques.
 
 La configuration de la légende s’effectue depuis `l'outil administration <https://terravisu.readthedocs.io/en/latest/user_manual/admin_user_guide.html#onglet-legendes>`__
 
@@ -449,7 +442,7 @@ L’outil offre plusieurs options de personnalisation du template d'impression d
 
 **Exemple du composeur d'impression**
 
-.. image :: ../_static/images/visu/visu_impression.png
+.. image :: ../_static/images/visu/visu_impression_composeur.png
 
 Le partage de la carte
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -565,9 +558,6 @@ L'outil de **déclarations** permet aux utilisateurs de faire des remontées d'i
 .. note::
 
   La définition des champs du formulaire de déclarations est paramétrable depuis le `module de configuration <https://terravisu.readthedocs.io/en/latest/user_manual/module_configuration.html#configurations-des-declarations>`__.
-
-   .. image:: ../_static/images/visu/visu_outilnavigation_declaration.png
-      :width: 50
 
    .. image:: ../_static/images/visu/visu_outilnavigation_declaration2.png
       :width: 300

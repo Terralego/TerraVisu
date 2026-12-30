@@ -1988,8 +1988,8 @@ Exemple de structure d'URL :
    https://example.org/tiles/{z}/{x}/{y}.pbf
 
 
-Styles Mapbox ou Style
-~~~~~~~~~~~~~~~~~~~~~~~
+Fonds de carte Mapbox ou Style
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Il est également possible d'utiliser un fond de carte défini par un fichier de style JSON compatible avec MapLibre.
 
